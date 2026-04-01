@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Makers Lab | Sac Play Museum</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #F45B1A;
+    --yellow: #F9C232;
+    --dark: #1a1610;
+    --charcoal: #2a2420;
+    --brick: #8B3A2A;
+    --cream: #F5EDD8;
+    --steel: #4a4a52;
+    --light: #FAF6EE;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(26,22,16,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--orange);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.1rem;
+    color: var(--yellow);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    line-height: 1.2;
+  }
+  .nav-logo span { color: var(--orange); }
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+  }
+  .nav-links a {
+    display: block;
+    padding: 0.5rem 0.9rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-links a:hover { background: var(--orange); color: #fff; }
+  .nav-links a.active { background: var(--orange); color: #fff; }
+  .nav-cta {
+    background: var(--yellow);
+    color: var(--dark) !important;
+    border-radius: 4px;
+    font-weight: 700 !important;
+  }
+  .nav-cta:hover { background: var(--orange) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: var(--charcoal);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image:
+      url('https://static.wixstatic.com/media/b9454b_0d6f1d9ccd4a4144b723ad77e76ea0c5~mv2.jpg/v1/fill/w_892,h_660,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/brick%20background_edited.jpg'),
+      linear-gradient(135deg, #1a1610 0%, #2a1a10 100%);
+    background-size: cover;
+    background-position: center;
+    opacity: 0.35;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(26,22,16,0.9) 40%, rgba(26,22,16,0.2) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 .accent { color: var(--orange); }
+  .hero-sub {
+    font-size: 1.15rem;
+    line-height: 1.65;
+    color: #c8b898;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.85rem 2rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+  .btn-primary { background: var(--orange); color: #fff; }
+  .btn-secondary { background: transparent; color: var(--cream); border: 2px solid var(--cream); }
+  .btn-secondary:hover { background: var(--cream); color: var(--dark); }
+  .btn-yellow { background: var(--yellow); color: var(--dark); }
+
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat-num {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 2rem;
+    color: var(--yellow);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #9a8a70;
+    margin-top: 0.25rem;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .hero-services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .hero-service-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .hero-service-card:hover {
+    background: rgba(244,91,26,0.15);
+    border-color: var(--orange);
+  }
+  .service-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+  }
+
+  /* ── QUICK JUMP ── */
+  .quick-jump {
+    background: var(--orange);
+    padding: 0;
+  }
+  .quick-jump-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .quick-jump-inner::-webkit-scrollbar { display: none; }
+  .qj-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.75rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255,255,255,0.25);
+    transition: background 0.15s;
+  }
+  .qj-link:hover { background: rgba(0,0,0,0.15); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+  h2.section-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #b8a888;
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--charcoal); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1.5rem;
+    transition: all 0.2s;
+  }
+  .service-card:hover {
+    background: rgba(244,91,26,0.1);
+    border-color: var(--orange);
+    transform: translateY(-3px);
+  }
+  .sc-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+  .sc-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.03em;
+  }
+  .sc-desc { font-size: 0.88rem; color: #9a8870; line-height: 1.5; }
+
+  /* ── OFFERINGS ── */
+  .offerings-section { background: var(--dark); }
+  .offerings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .offer-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--charcoal);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .offer-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+  .offer-header {
+    padding: 1.75rem 1.75rem 1.25rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .offer-icon {
+    width: 52px; height: 52px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+  .offer-icon.orange { background: rgba(244,91,26,0.2); border: 1px solid rgba(244,91,26,0.3); }
+  .offer-icon.yellow { background: rgba(249,194,50,0.15); border: 1px solid rgba(249,194,50,0.3); }
+  .offer-icon.steel  { background: rgba(74,74,82,0.4);   border: 1px solid rgba(74,74,82,0.5); }
+  .offer-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.4rem;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+  }
+  .offer-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    background: rgba(244,91,26,0.25);
+    color: var(--orange);
+  }
+  .offer-body { padding: 1.25rem 1.75rem; flex: 1; }
+  .offer-desc { font-size: 0.95rem; line-height: 1.65; color: #a0907a; margin-bottom: 1rem; }
+  .offer-list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .offer-list li {
+    font-size: 0.82rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+    color: var(--cream);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .offer-pricing {
+    background: rgba(0,0,0,0.2);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.25rem;
+    border-left: 3px solid var(--yellow);
+  }
+  .offer-price {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--yellow);
+    margin-bottom: 0.2rem;
+  }
+  .offer-hours { font-size: 0.83rem; color: #9a8870; }
+  .offer-footer { padding: 0 1.75rem 1.75rem; }
+
+  /* ── EQUIPMENT ── */
+  .equipment-section {
+    background: linear-gradient(180deg, var(--charcoal) 0%, var(--dark) 100%);
+  }
+  .equip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .equip-category {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 1.5rem;
+  }
+  .equip-cat-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .equip-cat-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(244,91,26,0.3);
+  }
+  .equip-list { list-style: none; }
+  .equip-list li {
+    font-size: 0.88rem;
+    color: #c0a880;
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    line-height: 1.4;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .equip-list li:last-child { border-bottom: none; }
+  .equip-list li::before { content: '›'; color: var(--orange); font-size: 1rem; line-height: 1.2; flex-shrink: 0; }
+
+  /* ── AMENITIES ── */
+  .amenities-bar {
+    background: rgba(249,194,50,0.08);
+    border-top: 1px solid rgba(249,194,50,0.2);
+    border-bottom: 1px solid rgba(249,194,50,0.2);
+    padding: 2rem;
+    margin-top: 2.5rem;
+    border-radius: 10px;
+  }
+  .amenities-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.2rem;
+    color: var(--yellow);
+    margin-bottom: 1rem;
+  }
+  .amenities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    list-style: none;
+  }
+  .amenities-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    color: #c0aa80;
+    background: rgba(255,255,255,0.05);
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--charcoal); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-text p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #b0a080;
+    margin-bottom: 1.25rem;
+  }
+  .about-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .value-item {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 1.1rem;
+  }
+  .value-icon { font-size: 1.4rem; margin-bottom: 0.4rem; }
+  .value-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    color: var(--yellow);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+  }
+  .value-desc { font-size: 0.82rem; color: #9a8870; line-height: 1.5; }
+
+  .about-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .about-img-block {
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+  }
+  .about-img-block.tall { grid-row: span 2; aspect-ratio: auto; }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--dark); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info { padding-top: 0.5rem; }
+  .contact-info p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #a09070;
+    margin-bottom: 2rem;
+  }
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .contact-link:hover { background: rgba(244,91,26,0.1); border-color: var(--orange); }
+  .contact-link .cl-icon { font-size: 1.25rem; }
+  .contact-form {
+    background: var(--charcoal);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 2rem;
+  }
+  .form-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.6rem;
+    color: var(--white);
+    margin-bottom: 1.5rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .form-group.full { grid-column: span 2; }
+  label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9a8870;
+  }
+  input, textarea, select {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: var(--cream);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--orange);
+    background: rgba(244,91,26,0.06);
+  }
+  textarea { resize: vertical; min-height: 120px; }
+  select option { background: var(--charcoal); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0e0c09;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 2rem 2rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: #7a6a52;
+    margin-top: 0.75rem;
+    max-width: 260px;
+  }
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 1rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.5rem; }
+  .footer-links a {
+    font-size: 0.88rem;
+    color: #7a6a52;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: #5a4a32;
+  }
+  .social-icons { display: flex; gap: 0.75rem; }
+  .social-icons a {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: #9a8870;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: background 0.15s, color 0.15s;
+  }
+  .social-icons a:hover { background: var(--orange); color: #fff; border-color: var(--orange); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-content { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-visual { display: none; }
+    .about-grid, .contact-grid, .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: span 1; }
+  }
+  @media (max-width: 600px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-content > *:nth-child(2) { animation-delay: 0.1s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">The Play Museum<br><span>& Makers Lab</span></a>
+  <ul class="nav-links">
+    <li><a href="#workshops">Workshops</a></li>
+    <li><a href="#customs">Customs</a></li>
+    <li><a href="#print-play">Print & Play</a></li>
+    <li><a href="#equipment">Equipment</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="https://www.sacplaymuseum.com/book-online" target="_blank" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content container">
+    <div>
+      <span class="hero-badge">Sacramento's Hands-On Workshop</span>
+      <h1>The <span class="accent">Makers</span> Lab</h1>
+      <p class="hero-sub">Build, learn, and create in a hands-on workshop for all ages. From laser cutting to 3D printing — bring your ideas to life.</p>
+      <div class="hero-btns">
+        <a href="https://www.sacplaymuseum.com/book-online" target="_blank" class="btn btn-primary">Book a Workshop</a>
+        <a href="#workshops" class="btn btn-secondary">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">All</div>
+          <div class="stat-label">Ages Welcome</div>
+        </div>
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Services Offered</div>
+        </div>
+        <div>
+          <div class="stat-num">No</div>
+          <div class="stat-label">Experience Needed</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-services-grid">
+        <div class="hero-service-card"><div class="service-icon">🖨️</div><div class="service-name">3D Printing</div></div>
+        <div class="hero-service-card"><div class="service-icon">⚡</div><div class="service-name">Laser Cutting</div></div>
+        <div class="hero-service-card"><div class="service-icon">🎨</div><div class="service-name">Vinyl & Decals</div></div>
+        <div class="hero-service-card"><div class="service-icon">👕</div><div class="service-name">Apparel Printing</div></div>
+        <div class="hero-service-card"><div class="service-icon">🔧</div><div class="service-name">CNC Routing</div></div>
+        <div class="hero-service-card"><div class="service-icon">🖥️</div><div class="service-name">Graphic Design</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK JUMP -->
+<div class="quick-jump">
+  <div class="quick-jump-inner">
+    <a class="qj-link" href="#workshops">🛠 Workshops</a>
+    <a class="qj-link" href="#customs">✂️ Custom Orders</a>
+    <a class="qj-link" href="#print-play">🖨️ Print & Play</a>
+    <a class="qj-link" href="#special">⭐ Special Projects</a>
+    <a class="qj-link" href="#equipment">⚙️ Equipment</a>
+    <a class="qj-link" href="#contact">✉️ Contact</a>
+    <a class="qj-link" href="https://www.sacplaymuseum.com/book-online" target="_blank">📅 Book Now →</a>
+  </div>
+</div>
+
+<!-- SERVICES OVERVIEW -->
+<section class="services-section" id="services">
+  <div class="container">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Everything you need to make something.</h2>
+    <p class="section-desc">From one-off creations to production runs — we have the tools, skills, and space to help you bring any idea to life.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="sc-icon">⚡</div><div class="sc-title">Laser Cutting & Engraving</div><div class="sc-desc">Wood, leather, glass and more with precision results.</div></div>
+      <div class="service-card"><div class="sc-icon">✂️</div><div class="sc-title">Vinyl Cutting</div><div class="sc-desc">Custom decals, wall art, and labels cut to any shape.</div></div>
+      <div class="service-card"><div class="sc-icon">👕</div><div class="sc-title">T-Shirt & Apparel</div><div class="sc-desc">Shirts, hats, totes — heat-pressed and ready to wear.</div></div>
+      <div class="service-card"><div class="sc-icon">🖨️</div><div class="sc-title">3D Printing</div><div class="sc-desc">Prototypes, party favors, figurines, and custom parts.</div></div>
+      <div class="service-card"><div class="sc-icon">📐</div><div class="sc-title">Custom 3D Modeling</div><div class="sc-desc">Turn your sketches or scans into print-ready files.</div></div>
+      <div class="service-card"><div class="sc-icon">🔩</div><div class="sc-title">CNC Woodworking</div><div class="sc-desc">Precision routing for signs, parts, and artistic cuts.</div></div>
+      <div class="service-card"><div class="sc-icon">🎨</div><div class="sc-title">Graphic Design</div><div class="sc-desc">Logos, layouts, and production-ready files.</div></div>
+      <div class="service-card"><div class="sc-icon">🧩</div><div class="sc-title">Stickers & Buttons</div><div class="sc-desc">Custom merch and promotional items in any quantity.</div></div>
+      <div class="service-card"><div class="sc-icon">🔌</div><div class="sc-title">Electronics</div><div class="sc-desc">Soldering, deconstruction, and hands-on circuit building.</div></div>
+      <div class="service-card"><div class="sc-icon">💡</div><div class="sc-title">Project Consulting</div><div class="sc-desc">Design, setup, and full production support for any idea.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERINGS / CARDS -->
+<section class="offerings-section" id="workshops">
+  <div class="container">
+    <span class="section-label">Our Programs</span>
+    <h2 class="section-title">Ways to create with us.</h2>
+    <p class="section-desc">Choose the experience that fits your project — whether you're here to learn, order, or build.</p>
+
+    <div class="offerings-grid">
+
+      <!-- Workshops -->
+      <div class="offer-card">
+        <div class="offer-header">
+          <div class="offer-icon orange">🛠</div>
+          <div>
+            <div class="offer-title">Workshops & Classes</div>
+            <span class="offer-tag">All Ages</span>
+          </div>
+        </div>
+        <div class="offer-body">
+          <p class="offer-desc">Guided, hands-on projects for kids and adults. No experience needed — just curiosity and the urge to make something cool.</p>
+          <ul class="offer-list">
+            <li>3D Printing</li>
+            <li>Laser Cutting</li>
+            <li>CNC Woodworking</li>
+            <li>Soldering</li>
+            <li>Electronic Deconstruction</li>
+            <li>Graphic Design</li>
+          </ul>
+        </div>
+        <div class="offer-footer">
+          <a href="https://www.sacplaymuseum.com/book-online" target="_blank" class="btn btn-primary" style="width:100%;text-align:center;">Book a Workshop →</a>
+        </div>
+      </div>
+
+      <!-- Custom Orders -->
+      <div class="offer-card" id="customs">
+        <div class="offer-header">
+          <div class="offer-icon yellow">✂️</div>
+          <div>
+            <div class="offer-title">Custom Orders</div>
+            <span class="offer-tag">We Make Things</span>
+          </div>
+        </div>
+        <div class="offer-body">
+          <p class="offer-desc">Have something in mind? We take orders for all kinds of custom-made items — just send us your idea and we'll bring it to life.</p>
+          <ul class="offer-list">
+            <li>Signs</li>
+            <li>Toys & Dollhouse Accessories</li>
+            <li>3D Printed Items</li>
+            <li>Infinity Mirrors</li>
+            <li>Engraved Mirrors</li>
+            <li>& More!</li>
+          </ul>
+        </div>
+        <div class="offer-footer">
+          <a href="https://www.sacplaymuseum.com/general-7" target="_blank" class="btn btn-yellow" style="width:100%;text-align:center;">Request a Custom Order →</a>
+        </div>
+      </div>
+
+      <!-- Print & Play -->
+      <div class="offer-card" id="print-play">
+        <div class="offer-header">
+          <div class="offer-icon steel">🖨️</div>
+          <div>
+            <div class="offer-title">Print & Play</div>
+            <span class="offer-tag">Kids & Families</span>
+          </div>
+        </div>
+        <div class="offer-body">
+          <p class="offer-desc">Kids pick a 3D printed item and explore the Play Museum while it prints! A perfect combo of creation and adventure.</p>
+          <div class="offer-pricing">
+            <div class="offer-price">$35 · 1-hour session</div>
+            <div class="offer-hours">+$20 per additional child · 50g filament per child included</div>
+          </div>
+          <div class="offer-pricing" style="border-left-color: var(--orange); margin-top: -0.5rem;">
+            <div class="offer-price" style="color: var(--orange);">Hours</div>
+            <div class="offer-hours">Mon–Fri: 9 AM – 3 PM &nbsp;|&nbsp; Sat–Sun: 9 AM – 9 PM</div>
+          </div>
+        </div>
+        <div class="offer-footer">
+          <a href="https://www.sacplaymuseum.com/booking-calendar/print-play-session" target="_blank" class="btn btn-secondary" style="width:100%;text-align:center;border-color:var(--orange);color:var(--orange);">Book Print & Play →</a>
+        </div>
+      </div>
+
+      <!-- Special Projects -->
+      <div class="offer-card" id="special">
+        <div class="offer-header">
+          <div class="offer-icon orange">⭐</div>
+          <div>
+            <div class="offer-title">Special Projects</div>
+            <span class="offer-tag">School & Home</span>
+          </div>
+        </div>
+        <div class="offer-body">
+          <p class="offer-desc">Got a school or home project and don't have the tools — or just need a hand? We're here to help. Send us the details and we'll figure it out together.</p>
+          <ul class="offer-list">
+            <li>School Projects</li>
+            <li>Science Fair Builds</li>
+            <li>Home DIY Help</li>
+            <li>Prototypes</li>
+          </ul>
+        </div>
+        <div class="offer-footer">
+          <a href="#contact" class="btn btn-primary" style="width:100%;text-align:center;">Get in Touch →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="equipment-section" id="equipment">
+  <div class="container">
+    <span class="section-label">The Workshop</span>
+    <h2 class="section-title">Professional gear. Real results.</h2>
+    <p class="section-desc">Our lab is stocked with industry-grade machines and tools — the same equipment used by professionals.</p>
+
+    <div class="equip-grid">
+      <div class="equip-category">
+        <div class="equip-cat-title">🖨️ 3D Printers</div>
+        <ul class="equip-list">
+          <li>BambuLab P1S — 256×256 mm</li>
+          <li>3× BambuLab A1 Mini — 184×184 mm</li>
+          <li>2× 3D Printing Pen</li>
+        </ul>
+      </div>
+      <div class="equip-category">
+        <div class="equip-cat-title">⚡ Laser Cutters</div>
+        <ul class="equip-list">
+          <li>Elegoo — 10 Watt</li>
+          <li>Atomstack A5 Pro Extended — 5W, 410×850 mm</li>
+        </ul>
+      </div>
+      <div class="equip-category">
+        <div class="equip-cat-title">✂️ Vinyl Cutters</div>
+        <ul class="equip-list">
+          <li>Cameo 4</li>
+          <li>USCutter Table Titan — 15"</li>
+        </ul>
+      </div>
+      <div class="equip-category">
+        <div class="equip-cat-title">🔩 CNC Router</div>
+        <ul class="equip-list">
+          <li>Fox Alien Masuter Pro — 400×400 mm</li>
+        </ul>
+      </div>
+      <div class="equip-category">
+        <div class="equip-cat-title">🔧 Power & Hand Tools</div>
+        <ul class="equip-list">
+          <li>Drill Driver, Impact Drill, Sawzall</li>
+          <li>Jigsaw, Router, Rotary Tool/Dremel</li>
+          <li>Orbital Sander, Angle Grinder</li>
+          <li>Heat Gun, Air Compressor & more</li>
+        </ul>
+      </div>
+      <div class="equip-category">
+        <div class="equip-cat-title">🖥️ Electronics & Print</div>
+        <ul class="equip-list">
+          <li>Soldering Station</li>
+          <li>Epson EcoTank (up to 13×19")</li>
+          <li>Desktop & Laptop Computers</li>
+          <li>Heat Press</li>
+          <li>Sewing Machine</li>
+          <li>Vacuum Sealer</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="amenities-bar">
+      <div class="amenities-title">✨ Other Amenities</div>
+      <ul class="amenities-list">
+        <li>☕ Keurig Coffee</li>
+        <li>🍽️ Food Prep Area</li>
+        <li>📡 High-Speed WiFi</li>
+        <li>🎬 42" TV + Streaming</li>
+        <li>🛋️ Lounge Waiting Area</li>
+        <li>🔭 Access to Hallway of Curiosity</li>
+        <li>🖨️ Epson EcoTank Printer</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">Built for curious minds.</h2>
+        <p>At The Makers Lab we've always dreamed of creating a space where imagination takes the lead and curiosity drives the fun. Here, we dive into building, electronics, physics, science, engineering, art, and anything that sparks the creative mind.</p>
+        <p>It's a place where mistakes are just steps toward discovery, and taking things apart is as celebrated as building them up. Whether you're exploring how things work or bringing a new idea to life, The Makers Lab is where both young and old minds turn inspiration into reality.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="value-icon">🔍</div>
+            <div class="value-title">Curiosity First</div>
+            <div class="value-desc">No experience required — just the desire to explore.</div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <div class="value-title">All Ages</div>
+            <div class="value-desc">From young kids to adults — everyone belongs here.</div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">⚙️</div>
+            <div class="value-title">Real Tools</div>
+            <div class="value-desc">Professional machines you'd find in any real makerspace.</div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🚀</div>
+            <div class="value-title">Make It Real</div>
+            <div class="value-desc">Leave with something tangible — every single time.</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-img-block tall">🔧</div>
+        <div class="about-img-block">⚡</div>
+        <div class="about-img-block">🖨️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Let's make something.</h2>
+        <p>Have a project in mind? Want to book a workshop? Need a custom order? Reach out — we'd love to hear what you're working on.</p>
+        <div class="contact-links">
+          <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=xlt5nxo" target="_blank" class="contact-link">
+            <span class="cl-icon">📸</span>
+            <span>Follow us on Instagram</span>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61580278606517" target="_blank" class="contact-link">
+            <span class="cl-icon">📘</span>
+            <span>Like us on Facebook</span>
+          </a>
+          <a href="https://www.sacplaymuseum.com/book-online" target="_blank" class="contact-link">
+            <span class="cl-icon">📅</span>
+            <span>Book Online</span>
+          </a>
+        </div>
+        <a href="https://www.sacplaymuseum.com/book-online" target="_blank" class="btn btn-primary">Book a Workshop →</a>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-title">Send a Message</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name *</label>
+            <input type="text" id="fname" placeholder="Jane">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Doe">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" placeholder="(916) 555-0000">
+        </div>
+        <div class="form-group">
+          <label for="interest">I'm interested in...</label>
+          <select id="interest">
+            <option value="">Select a service</option>
+            <option>Workshop / Class</option>
+            <option>Custom Order</option>
+            <option>Print & Play</option>
+            <option>Special Project</option>
+            <option>Birthday Party</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us about your project or question..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" onclick="alert('Thanks! This is a demo — visit sacplaymuseum.com to get in touch.')">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.2rem;">The Play Museum<br><span style="color:var(--orange);">& Makers Lab</span></div>
+      <p>A hands-on creative workshop and play museum in Sacramento, CA. Open to all ages. No experience needed.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Makers Lab</div>
+      <ul class="footer-links">
+        <li><a href="#workshops">Workshops</a></li>
+        <li><a href="#customs">Custom Orders</a></li>
+        <li><a href="#print-play">Print & Play</a></li>
+        <li><a href="#special">Special Projects</a></li>
+        <li><a href="#equipment">Equipment</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit</div>
+      <ul class="footer-links">
+        <li><a href="https://www.sacplaymuseum.com/book-online" target="_blank">Book a Workshop</a></li>
+        <li><a href="https://www.sacplaymuseum.com/calendar" target="_blank">Calendar</a></li>
+        <li><a href="https://www.sacplaymuseum.com/birthdayparties" target="_blank">Birthday Parties</a></li>
+        <li><a href="https://www.sacplaymuseum.com/field-trips" target="_blank">Field Trips</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">More</div>
+      <ul class="footer-links">
+        <li><a href="https://www.sacplaymuseum.com/about-us" target="_blank">About Us</a></li>
+        <li><a href="https://www.sacplaymuseum.com/membership-options" target="_blank">Memberships</a></li>
+        <li><a href="https://www.sacplaymuseum.com/gift-card-1" target="_blank">Gift Cards</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 The Sac Play Museum & Makers Lab</span>
+    <div class="social-icons">
+      <a href="https://www.instagram.com/invites/contact/?utm_source=ig_contact_invite&utm_medium=copy_link&utm_content=xlt5nxo" target="_blank" title="Instagram">📸</a>
+      <a href="https://www.facebook.com/profile.php?id=61580278606517" target="_blank" title="Facebook">📘</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
